@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repaso | Historia Política del Paraguay - Primer Parcial</title>
+<style>
+:root{
+  --azul:#0b3d62; --azul2:#124a76; --rojo:#c1272d;
+  --gris:#f4f6f8; --texto:#1f2937; --acento:#d4a017; --verde:#2e7d32;
+  --sombra:0 2px 10px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--gris);color:var(--texto);line-height:1.65;}
+header{background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;padding:28px 20px;text-align:center;}
+header h1{margin:0 0 6px;font-size:1.8rem;}
+header p{margin:4px 0;opacity:.92;font-size:.95rem;}
+nav{position:sticky;top:0;z-index:100;background:var(--azul);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px;box-shadow:var(--sombra);}
+nav a{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:7px 13px;border-radius:20px;cursor:pointer;font-size:.82rem;transition:.2s;text-decoration:none;}
+nav a:hover{background:var(--acento);color:#1a1a1a;border-color:var(--acento);font-weight:600;}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px;}
+.card{background:#fff;border-radius:12px;padding:22px 24px;margin-bottom:24px;box-shadow:var(--sombra);border-left:5px solid var(--azul);scroll-margin-top:64px;}
+.card h2{color:var(--azul);margin-top:0;font-size:1.4rem;border-bottom:2px solid var(--gris);padding-bottom:8px;}
+.card h3{color:var(--rojo);font-size:1.1rem;margin-bottom:6px;margin-top:22px;}
+.card h4{color:var(--azul2);margin-bottom:4px;}
+.badge{display:inline-block;background:var(--acento);color:#1a1a1a;padding:2px 10px;border-radius:12px;font-size:.75rem;font-weight:700;margin-bottom:8px;}
+blockquote{background:#fbf6e9;border-left:4px solid var(--acento);margin:14px 0;padding:12px 16px;font-style:italic;font-size:.95rem;border-radius:0 8px 8px 0;}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:.8rem;color:#666;text-align:right;}
+.timeline{position:relative;margin:20px 0;padding-left:30px;border-left:3px solid var(--azul);}
+.tl-item{position:relative;margin-bottom:20px;}
+.tl-item::before{content:"";position:absolute;left:-38px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--rojo);border:3px solid #fff;box-shadow:0 0 0 2px var(--rojo);}
+.tl-date{font-weight:700;color:var(--rojo);font-size:.95rem;}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.9rem;}
+th,td{border:1px solid #ddd;padding:8px 10px;text-align:left;}
+th{background:var(--azul);color:#fff;}
+tr:nth-child(even){background:#f8f9fb;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:700px){.grid2{grid-template-columns:1fr;}}
+.flash-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.flashcard{perspective:1000px;height:170px;cursor:pointer;}
+.flash-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d;}
+.flashcard.flipped .flash-inner{transform:rotateY(180deg);}
+.flash-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:10px;padding:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.9rem;box-shadow:var(--sombra);}
+.flash-front{background:var(--azul);color:#fff;font-weight:600;}
+.flash-back{background:#fff;border:2px solid var(--azul);transform:rotateY(180deg);}
+.quiz-q{margin-bottom:22px;padding:16px;background:#f9fafc;border-radius:10px;border:1px solid #e2e6ea;}
+.quiz-q p.question{font-weight:600;margin-bottom:10px;}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #ccc;border-radius:8px;padding:9px 12px;margin-bottom:7px;cursor:pointer;transition:.15s;}
+.opt:hover{border-color:var(--azul);}
+.opt.correct{background:#d7f5dc;border-color:var(--verde);font-weight:600;}
+.opt.wrong{background:#fbdada;border-color:var(--rojo);}
+.opt.disabled{pointer-events:none;}
+button.action{background:var(--azul);color:#fff;border:none;padding:10px 20px;border-radius:20px;cursor:pointer;font-size:.9rem;margin-top:6px;}
+button.action:hover{background:var(--azul2);}
+#examResult{font-weight:700;font-size:1.15rem;margin-top:14px;}
+footer{text-align:center;padding:20px;color:#777;font-size:.8rem;}
+.toc{columns:2;gap:24px;}
+@media(max-width:600px){.toc{columns:1;}}
+.protagonist{background:#eef4fb;border-radius:10px;padding:12px 16px;margin:10px 0;border-left:4px solid var(--azul2);}
+.searchbox{width:100%;padding:10px 14px;border-radius:20px;border:1px solid #ccc;margin-bottom:16px;font-size:.95rem;}
+.fuente{background:#eef7ee;border-left:4px solid var(--verde);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:.9rem;}
+.industria{background:#fff6e5;border-left:4px solid var(--acento);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;}
+.gabarito{background:#eef4fb;border:2px dashed var(--azul2);border-radius:10px;padding:16px;margin-top:20px;display:none;}
+.gabarito.show{display:block;}
+.gabarito h3{margin-top:0;color:var(--azul);}
+.gabarito ol{columns:2;gap:20px;font-size:.85rem;}
+@media(max-width:600px){.gabarito ol{columns:1;}}
+.gabarito li{margin-bottom:6px;}
+.unit-tag{display:inline-block;background:var(--azul2);color:#fff;font-size:.7rem;padding:1px 7px;border-radius:8px;margin-right:6px;}
+.exam-section-tag{display:inline-block;background:var(--rojo);color:#fff;font-size:.72rem;padding:2px 9px;border-radius:10px;margin:18px 0 8px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📜 Historia Política del Paraguay</h1>
+<p>Repaso integral en una sola página — Primer Examen Parcial</p>
+<p><strong>Unidades 1, 2 y 3</strong> · Prof. Abog. Francisco Daniel Llamas Gómez (2024)</p>
+</header>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#cronologia">Cronología</a>
+<a href="#unidad1">Unidad 1</a>
+<a href="#unidad2">Unidad 2</a>
+<a href="#unidad3">Unidad 3</a>
+<a href="#protagonistas">Protagonistas</a>
+<a href="#glosario">Glosario</a>
+<a href="#flashcards">Tarjetas</a>
+<a href="#quiz">Autoevaluación</a>
+<a href="#examen">Simulacro</a>
+</nav>
+
+<main>
+
+<!-- INICIO -->
+<div class="card" id="inicio">
+  <span class="badge">CONTENIDO PROGRAMÁTICO REORGANIZADO</span>
+  <h2>Bienvenido a tu repaso</h2>
+  <p>Este sitio reúne todo el material para preparar el primer examen parcial de <strong>Historia Política Paraguaya</strong>. Todo el contenido está en una sola página: navegá con los botones de arriba (te llevan directo a cada sección) o simplemente hacé scroll de corrido.</p>
+  <p>El programa fue <strong>reorganizado</strong> respecto del índice original de la cátedra para agrupar mejor los temas por gobierno:</p>
+  <div class="toc">
+    <p><strong>Unidad 1 — Independencia Nacional</strong><br>
+    Antecedentes y causas · Independencia del Paraguay · Primeros gobiernos nacionales · Relaciones con Buenos Aires y Brasil</p>
+    <p><strong>Unidad 2 — Dr. Francia y Carlos Antonio López</strong><br>
+    Dictadura de Francia (temporal y perpetua) · Relaciones con países vecinos · Política interna, Iglesia, educación y economía francista · Consulado y presidencia de C. A. López · Industrias, política interna y economía lopizta</p>
+    <p><strong>Unidad 3 — Francisco Solano López y la Guerra de la Triple Alianza</strong><br>
+    Doctrina del equilibrio regional · Crisis e intervención en Uruguay · Tratado Secreto de la Triple Alianza · Desarrollo de la guerra · Consecuencias demográficas, territoriales y económicas</p>
+  </div>
+  <p style="margin-top:16px;"><em>Consejo de estudio:</em> leé las unidades en orden, usá las tarjetas para memorizar fechas y nombres, y cerrá con el simulacro de examen con gabarito antes de la prueba.</p>
+</div>
+
+<!-- CRONOLOGIA -->
+<div class="card" id="cronologia">
+  <h2>🗓️ Línea de tiempo general (1776–1887)</h2>
+  <p>Fechas clave que atraviesan las tres unidades. Usalas como columna vertebral del repaso.</p>
+  <div class="timeline">
+    <div class="tl-item"><span class="tl-date">4 de julio de 1776</span> — Declaración de Independencia de los Estados Unidos: antecedente lejano que inspiró a los próceres latinoamericanos.</div>
+    <div class="tl-item"><span class="tl-date">1806-1807</span> — Invasiones inglesas al Río de la Plata; participan oficiales paraguayos en la defensa de Buenos Aires.</div>
+    <div class="tl-item"><span class="tl-date">25 de mayo de 1810</span> — Revolución de Mayo en Buenos Aires; Junta presidida por Cornelio Saavedra, con Belgrano como vocal.</div>
+    <div class="tl-item"><span class="tl-date">19 de enero de 1811</span> — Batalla de Cerro Porteño (Paraguarí): las fuerzas paraguayas repelen a Manuel Belgrano.</div>
+    <div class="tl-item"><span class="tl-date">9 de marzo de 1811</span> — Batalla de Tacuarí: Belgrano es nuevamente derrotado y se retira del Paraguay.</div>
+    <div class="tl-item"><span class="tl-date">14-15 de mayo de 1811</span> — <strong>Gesta de la Independencia</strong>: golpe cívico-militar de Pedro Juan Caballero contra el gobernador Bernardo de Velasco.</div>
+    <div class="tl-item"><span class="tl-date">17 de junio de 1811</span> — Primer Congreso Nacional; ruptura con las Cortes de Cádiz (declaración tácita de independencia).</div>
+    <div class="tl-item"><span class="tl-date">30 de septiembre de 1813</span> — Segundo Congreso Nacional: Reglamento de Gobierno de 1813; se instaura el Consulado (Francia y Yegros).</div>
+    <div class="tl-item"><span class="tl-date">3 de octubre de 1814</span> — Francia es electo Dictador Supremo Temporal por 5 años.</div>
+    <div class="tl-item"><span class="tl-date">30 de mayo de 1816</span> — Francia es proclamado Dictador Perpetuo.</div>
+    <div class="tl-item"><span class="tl-date">1820-1821</span> — Represión de la "Gran Conspiración"; fusilamiento de Yegros y suicidio de Caballero.</div>
+    <div class="tl-item"><span class="tl-date">20 de septiembre de 1840</span> — Muerte del Dr. Francia.</div>
+    <div class="tl-item"><span class="tl-date">1841-1844</span> — Consulado de Carlos Antonio López y Mariano Roque Alonso.</div>
+    <div class="tl-item"><span class="tl-date">1842</span> — Estatuto de Administración; Acta solemne de la Independencia (25 de noviembre); Ley de Libertad de Vientres.</div>
+    <div class="tl-item"><span class="tl-date">1844</span> — Ley que Establece la Administración Política de la República; Carlos A. López, primer Presidente Constitucional. Reconocimiento de Brasil.</div>
+    <div class="tl-item"><span class="tl-date">1852</span> — Caída de Rosas; Argentina reconoce formalmente la independencia paraguaya.</div>
+    <div class="tl-item"><span class="tl-date">1854 y 1857</span> — Reelecciones de Carlos Antonio López.</div>
+    <div class="tl-item"><span class="tl-date">1861</span> — Inauguración del primer tramo del Ferrocarril Nacional (Asunción-Trinidad).</div>
+    <div class="tl-item"><span class="tl-date">10 de septiembre de 1862</span> — Muerte de Carlos Antonio López; asume Francisco Solano López.</div>
+    <div class="tl-item"><span class="tl-date">Agosto de 1864</span> — Ultimátum paraguayo a Brasil por la intervención en Uruguay.</div>
+    <div class="tl-item"><span class="tl-date">Noviembre de 1864</span> — Captura del buque <em>Marqués de Olinda</em>; inicio de las hostilidades y Campaña de Mato Grosso.</div>
+    <div class="tl-item"><span class="tl-date">1º de mayo de 1865</span> — Firma del Tratado Secreto de la Triple Alianza en Buenos Aires.</div>
+    <div class="tl-item"><span class="tl-date">Junio de 1865</span> — Batalla naval de Riachuelo: derrota decisiva de la flota paraguaya.</div>
+    <div class="tl-item"><span class="tl-date">1866-1868</span> — Campaña de Humaitá: Tuyutí y Curupayty; caída final de la fortaleza.</div>
+    <div class="tl-item"><span class="tl-date">1868-1869</span> — Campaña de Pikysyry y "Diciembre Negro"; caída y saqueo de Asunción.</div>
+    <div class="tl-item"><span class="tl-date">16 de agosto de 1869</span> — Batalla de Acosta Ñu.</div>
+    <div class="tl-item"><span class="tl-date">1º de marzo de 1870</span> — Batalla de Cerro Corá: muerte de Francisco Solano López. Fin de la guerra.</div>
+    <div class="tl-item"><span class="tl-date">25 de noviembre de 1870</span> — Sanción de la Constitución de 1870.</div>
+    <div class="tl-item"><span class="tl-date">1887</span> — Fundación de la Asociación Nacional Republicana (Colorado) y el Centro Democrático (Liberal).</div>
+  </div>
+</div>
+
+<!-- UNIDAD 1 -->
+<div class="card" id="unidad1">
+  <span class="badge">UNIDAD 1</span>
+  <h2>Comienzo de la Historia Política Paraguaya. Independencia Nacional</h2>
+
+  <h3>Antecedentes y causas de la Independencia Nacional del Paraguay</h3>
+  <p>Según Efraín Cardozo, al iniciarse el proceso de emancipación americana el Paraguay reunía los elementos propios de una nación consolidada: territorio definido y defendido, población numerosa y homogénea, una economía autosuficiente (aunque limitada por su condición mediterránea) y una identidad colectiva forjada en su papel histórico dentro de la civilización del Río de la Plata. Oscar Creydt coincide en que ya existía una conciencia nacional, expresada en el rechazo popular a la minoría española dominante.</p>
+
+  <h4>1. Independencia de América del Norte</h4>
+  <p>El <strong>4 de julio de 1776</strong> el Congreso de Filadelfia suscribió la Declaración que agrupó en una Confederación a las Trece Colonias de los actuales Estados Unidos. España y Francia intervinieron a favor de la nueva república para debilitar a su rival británico, y Gran Bretaña "le pasaría la factura" a España más adelante por ese apoyo. Este hecho fue un antecedente ideológico decisivo: muchos próceres de la independencia latinoamericana —como Francisco de Miranda, Simón Bolívar y José de San Martín— pasaron por Londres, entrando en contacto con las ideas de emancipación y con los círculos que apoyaban la causa republicana.</p>
+  <p>Durante casi tres siglos, América había permanecido sujeta a un régimen colonial que respondía a intereses ajenos a los de sus propios habitantes: el <strong>monopolio comercial</strong> a favor de la metrópoli española impedía el libre comercio con otras potencias, mientras que los <strong>privilegios sociales y políticos</strong> reservados a los europeos peninsulares generaban un resentimiento creciente entre los criollos, que veían bloqueado su ascenso social y político pese a su peso económico y demográfico cada vez mayor.</p>
+
+  <h4>2. Las guerras napoleónicas en Europa</h4>
+  <p>Para 1810, hacía ya diez años que se libraban las <strong>guerras napoleónicas</strong>. Francia, bajo Napoleón, no lograba vencer a Inglaterra, que permanecía inexpugnable protegida por su condición insular y el dominio de los mares tras Trafalgar. Como estrategia alternativa, Inglaterra atacaba las posesiones ultramarinas de los aliados continentales de Francia —entre ellos España—, lo cual debilitó gravemente la capacidad de la Corona española para controlar sus colonias americanas. Esta crisis de la metrópoli fue el detonante inmediato que permitió el estallido de los movimientos juntistas americanos a partir de 1808-1810.</p>
+
+  <h4>3. Invasiones inglesas al Río de la Plata (1806-1807)</h4>
+  <p>En 1806, una flota al mando del Comodoro <strong>Sir Home Popham</strong> desembarcó cerca de Buenos Aires; el virrey Marqués Rafael de Sobremonte huyó hacia Córdoba en lugar de organizar la defensa, lo que generó un profundo descrédito de la autoridad virreinal. Tras un inicio poco alentador, los propios vecinos de Buenos Aires (los "bonaerenses") lograron vencer y expulsar a los invasores por sus propios medios, sin depender del aparato militar español. Un año después, en 1807, los ingleses volvieron a intentarlo con una segunda invasión, nuevamente resistida con éxito por la población local.</p>
+  <p>Este episodio tuvo una <strong>doble consecuencia histórica</strong> fundamental: por un lado, demostró que las colonias podían organizarse y defenderse militarmente sin la tutela española (germen de la futura autonomía); por otro, tuvo participación directa paraguaya, ya que oficiales nacionales como <strong>Manuel Gamarra, José Fernández Montiel, Cristóbal Insaurralde, Fulgencio Yegros, Fernando de la Mora y Antonio Tomás Yegros</strong> integraron los contingentes enviados desde el Paraguay en defensa de Buenos Aires, ganando experiencia militar que sería decisiva pocos años después en la defensa de la propia independencia paraguaya.</p>
+
+  <h4>4. La independencia de la Argentina (Revolución de Mayo)</h4>
+  <p>El <strong>13 de mayo de 1810</strong> llegó a Buenos Aires la noticia de la caída de la Junta Central de Sevilla ante el avance napoleónico, y el pueblo exigió al virrey Baltasar Hidalgo de Cisneros la convocatoria de un Cabildo Abierto para deliberar sobre el futuro del gobierno. Los sectores realistas propusieron formar una junta presidida por el propio virrey Cisneros, buscando mantener el statu quo bajo una fachada de renovación; sin embargo, los sectores revolucionarios impusieron su posición y lograron que el Cabildo, el <strong>25 de mayo de 1810</strong>, constituyera una <strong>Junta de Gobierno</strong> presidida por el coronel <strong>Cornelio Saavedra</strong>, integrada —entre otros vocales— por <strong>Manuel Belgrano</strong>, Juan José Castelli, Miguel de Azcuénaga, Manuel Alberti, Domingo Matheu y Juan Larrea, con Juan José Paso y Mariano Moreno como secretarios. Este hecho es conocido como la <strong>Revolución de Mayo</strong> y marcó el inicio del proceso independentista rioplatense, que la Junta porteña intentaría luego extender —sin éxito— al territorio paraguayo.</p>
+
+  <h4>5. La misión de José de Espínola y Peña</h4>
+  <p>La Junta de Buenos Aires, entendiendo que había heredado la soberanía sobre todo el territorio del antiguo Virreinato del Río de la Plata, envió a <strong>José de Espínola y Peña</strong> como emisario a la Provincia del Paraguay para obtener su reconocimiento y sometimiento a la nueva autoridad porteña. En Pilar, Espínola logró reunir un cabildo local y obtener una adhesión formal; sin embargo, al llegar a Asunción, el gobernador español Bernardo de Velasco —receloso de sus intenciones— intentó confinarlo a la lejana Concepción. Espínola y Peña, adivinando el plan del gobernador, simuló obedecer y logró escapar de regreso a Buenos Aires, fracasando así la vía diplomática y allanando el camino a la opción militar.</p>
+
+  <h4>6. Misión militar de Belgrano: batallas de Cerro Porteño y Tacuary</h4>
+  <p>Ante el fracaso diplomático, la Junta de Buenos Aires decidió recurrir a las armas y envió a <strong>Manuel Belgrano</strong> al frente de un contingente de aproximadamente 700 hombres para someter militarmente a la Provincia del Paraguay. El <strong>19 de enero de 1811</strong>, en las cercanías del cerro Mbaey (conocido como <strong>Cerro Porteño</strong>, en la zona de Paraguarí), se libró el primer combate. Aunque en un primer momento el centro de las fuerzas paraguayas cedió terreno —e incluso el propio gobernador Velasco huyó del campo de batalla—, oficiales paraguayos como Manuel Gamarra y Pedro Juan Cabañas maniobraron para evitar que sus tropas fueran envueltas, lo que obligó a Belgrano a ordenar la retirada. Los paraguayos quedaron dueños del campo de batalla, logrando así la primera victoria defensiva de su historia.</p>
+  <p>Las tropas de Belgrano se replegaron hacia el sur y se fortificaron sobre la margen izquierda del <strong>río Tacuary</strong>, en una posición defensiva favorable, construyendo además un puente hacia el norte. En el combate posterior (marzo de 1811), mientras las fuerzas paraguayas atacaban de frente, otro contingente al mando de Gamarra cruzó el puente y atacó por la retaguardia, forzando a Belgrano a pedir el cese de hostilidades y comprometerse a evacuar definitivamente el territorio paraguayo. Estas dos victorias —Cerro Porteño y Tacuarí— resultaron decisivas: demostraron la capacidad de autodefensa del Paraguay y allanaron el camino político para la gesta independentista de mayo de ese mismo año, ya que quedó claro que ni España ni Buenos Aires podían imponerse militarmente sobre la provincia.</p>
+
+  <h4>Antecedentes ideológicos: la figura del Dr. Francia</h4>
+  <p>El ideólogo de la independencia nacional fue el Dr. <strong>José Gaspar Rodríguez de Francia</strong>. Sus antecedentes ideológicos combinan tres fuentes: la tradición jesuítica sobre el origen del poder (estudiada indirectamente en su formación en la Universidad de Córdoba); el pensamiento de la Ilustración, en especial la teoría de la "voluntad general" de Jean-Jacques Rousseau; y un profundo conocimiento de la historia de la Roma republicana (a través de autores como Charles Rollin), que le proporcionó el modelo institucional de la dictadura como magistratura de excepción para tiempos de crisis.</p>
+
+  <h4>Causas estructurales de la independencia</h4>
+  <p>Entre las causas de fondo se encuentra la rígida <strong>estructura social piramidal</strong> heredada de la colonia (peninsulares, criollos, mestizos, indígenas y esclavos), que hacia fines del período colonial ya no se correspondía con el peso demográfico real de la población mestiza, mayoritaria y cada vez más consciente de sus derechos. A esto se sumaron las <strong>causas económicas</strong>: el surgimiento de una incipiente burguesía comercial paraguaya y de una intelectualidad nacional, ahogadas por impuestos como el "puerto preciso" de Buenos Aires y por la falta de circulación monetaria, que mantenía al Paraguay atado a una economía de trueque pese a su capacidad productiva.</p>
+
+  <h3>La Independencia del Paraguay. Los Primeros Gobiernos Nacionales</h3>
+  <p>El plan revolucionario original preveía un levantamiento sincronizado en varios frentes, pero se precipitó cuando fue interceptada la correspondencia entre el gobernador Velasco y el comandante portugués Diego de Souza. En la noche del <strong>14 al 15 de mayo de 1811</strong>, el capitán Pedro Juan Caballero, junto a Vicente Ignacio Iturbe, Mauricio José Troche y 34 hombres de Curuguaty, rodeó la casa de gobierno e intimó la rendición a Velasco, que se produjo sin derramamiento de sangre.</p>
+  <p>El proceso institucional posterior tuvo varias etapas:</p>
+  <table>
+    <tr><th>Órgano</th><th>Fecha</th><th>Composición / decisión clave</th></tr>
+    <tr><td>Junta de Gobierno (Triunvirato)</td><td>16 de mayo de 1811</td><td>Velasco + Francia y Zevallos como diputados adjuntos</td></tr>
+    <tr><td>Primer Congreso Nacional</td><td>17 de junio de 1811</td><td>261 diputados; ruptura con las Cortes de Cádiz</td></tr>
+    <tr><td>Junta Superior Gubernativa</td><td>17 de junio de 1811</td><td>Fulgencio Yegros (presidente), Francia, Caballero, Bogarín, De la Mora</td></tr>
+    <tr><td>Segundo Congreso Nacional</td><td>30 de septiembre de 1813</td><td>Más de 1.000 diputados electos; Reglamento de Gobierno de 1813; Consulado</td></tr>
+  </table>
+
+  <h3>Las relaciones con Buenos Aires y el Imperio del Brasil</h3>
+  <p>La Junta de Buenos Aires intentó, sin éxito, ejercer soberanía sobre el Paraguay a través de la misión de Espínola y Peña y luego mediante la expedición militar de Belgrano. Tras la independencia, el Acuerdo del 12 de octubre de 1811 significó un reconocimiento ambiguo, que Buenos Aires no formalizó de manera plena hasta el Tratado Derqui-Varela de 1852. Con Brasil, la relación fue cautelosa durante el período francista, y se profundizó recién con Carlos Antonio López (ver Unidad 2).</p>
+
+  <blockquote>"El Paraguay es una república hecha en un molde, que se asemeja más al de las repúblicas de la antigüedad que al de las repúblicas de Estados Unidos y Suiza."<cite>Juan Bautista Alberdi, citado en P. Catalano, <em>Modelo institucional romano e independencia</em></cite></blockquote>
+</div>
+
+<!-- UNIDAD 2 -->
+<div class="card" id="unidad2">
+  <span class="badge">UNIDAD 2</span>
+  <h2>El Dr. Francia y Carlos Antonio López</h2>
+
+  <h3>Gobierno del Dr. Francia</h3>
+  <p>El Consulado (1813-1814) enfrentó a Francia y Yegros en una lucha de poder simbolizada por las sillas curules "César" y "Pompeyo". En 1814 Francia fue elegido <strong>Dictador Temporal</strong> por cinco años y en 1816, <strong>Dictador Perpetuo</strong>, cargo que ejerció hasta su muerte en 1840. Su modelo de gobierno se inspiraba explícitamente en la dictadura de la Roma republicana (una magistratura de excepción para la "salvación pública"), aplicando la doctrina rousseauniana de la voluntad general de forma similar al proceso que llevó a Robespierre al poder absoluto en Francia.</p>
+  <p>Entre 1820 y 1821 reprimió la llamada "Gran Conspiración", que costó la vida a Fulgencio Yegros (fusilado) y llevó al suicidio a Pedro Juan Caballero. Esta represión eliminó a la vieja élite colonial y consolidó un poder centralizado sin contrapesos institucionales.</p>
+
+  <h3>Relaciones con los países vecinos (era francista)</h3>
+  <p>Francia mantuvo una política de <strong>neutralidad estricta</strong> frente a la guerra civil argentina. Otorgó asilo humanitario al caudillo oriental José Gervasio Artigas (confinado en Curuguaty con pensión estatal) e ignoró sistemáticamente las notas diplomáticas de Buenos Aires, incluso las de Rivadavia en 1823. Desde 1823 permitió comercio controlado con Brasil en Itapúa, exigiendo siempre el reconocimiento formal de la independencia paraguaya como condición.</p>
+
+  <h3>Política interna, Iglesia, educación y economía bajo Francia</h3>
+  <p>El gobierno de Francia se caracterizó por un control minucioso de la vida pública, incluida la reorganización urbana de Asunción. Se produjo un cisma eclesiástico: Francia prohibió al clero paraguayo recibir órdenes de autoridades foráneas, rompiendo la dependencia histórica del Arzobispado de Charcas. La instrucción primaria era obligatoria y gratuita (141 maestros para 5.000 alumnos), pero la educación superior fue desatendida: en 1822 se suprimió el Real Colegio Seminario de San Carlos.</p>
+  <p>En lo económico, instauró un modelo de <strong>economía dirigida y autárquica</strong>: monopolio estatal del comercio exterior, creación de las "Estancias de la Patria", ampliación de la propiedad pública de la tierra mediante confiscaciones, supresión del diezmo y fomento de cultivos de subsistencia para reducir la dependencia externa.</p>
+
+  <hr style="border:none;border-top:1px solid #e0e0e0;margin:26px 0;">
+
+  <h3>El Consulado y la presidencia de Carlos Antonio López</h3>
+  <p>Tras la muerte de Francia (1840) y un breve período de inestabilidad, el Congreso de 1841 estableció un nuevo Consulado, compartido por <strong>Carlos Antonio López y Mariano Roque Alonso</strong>. En 1844, el Congreso sancionó la <strong>Ley que Establece la Administración Política de la República</strong> —primera constitución de facto del país— y eligió a Carlos Antonio López como primer Presidente Constitucional, cargo que revalidó en las reelecciones de 1854 y 1857. A diferencia de Francia, López gobernó con un estilo autoritario pero legalista, orientado a la apertura controlada y la modernización técnica.</p>
+
+  <h3>Políticas durante la época de Don Carlos Antonio López</h3>
+  <ul>
+    <li><strong>Acta de la Independencia:</strong> el 25 de noviembre de 1842 se ratificó de forma solemne la Independencia Nacional del Paraguay, para presentarla formalmente ante la comunidad internacional y dar cierre definitivo a cualquier ambigüedad heredada del período francista.</li>
+    <li><strong>Libertad de vientres:</strong> decretada en 1842, dio inicio a la abolición gradual de la esclavitud en el Paraguay, estableciendo que los hijos de esclavos nacidos desde entonces serían libres.</li>
+    <li><strong>Apertura comercial:</strong> se puso fin al aislamiento absoluto de la era francista, habilitando los puertos de <strong>Pilar e Itapúa</strong> al comercio exterior.</li>
+    <li><strong>Estatuto de Administración:</strong> sancionado en 1842, fue un documento organizativo considerado un paso previo a una constitución propiamente dicha.</li>
+    <li><strong>Apertura de escuelas:</strong> se multiplicaron las escuelas primarias por todo el territorio nacional, ampliando la base educativa iniciada por Francia.</li>
+    <li><strong>Academia de Literatura y Periodismo:</strong> impulsó la prensa escrita mediante periódicos oficiales como <em>El Paraguayo Independiente</em>, creado para defender y difundir la posición del país ante el exterior.</li>
+  </ul>
+
+  <h3>La apertura comercial regulada: entre el librecambio y el monopolio estatal</h3>
+  <p>Es fundamental comprender que la apertura de los puertos de Pilar e Itapúa <strong>rompió el enclaustramiento material</strong> del país heredado del francismo, pero <strong>no inauguró el libre comercio</strong> en sentido pleno. El gobierno de López sustituyó el viejo aislamiento absoluto por un <strong>estatismo comercial absorbente</strong>: al monopolizar los principales renglones de exportación, como la yerba mate y el tabaco, cambió el antiguo encierro físico por un riguroso <strong>monopolio fiscal</strong> que subordinó la actividad económica privada a los intereses exclusivos del erario público.</p>
+  <div class="fuente">
+    <p>López mantuvo plenamente en pie el monopolio del Estado en el comercio exterior como la única barrera capaz de frenar la penetración del capital mercantilista británico. Esta apertura regulada impidió que los comerciantes exportadores de Asunción entregaran la economía nacional al imperialismo; el control de los cambios y de los frutos del país permitió canalizar el superávit comercial directamente hacia la industria pesada del Estado, un caso único en la América Latina de la época.</p>
+  </div>
+  <p>En otras palabras, para el examen conviene distinguir dos ideas que suelen confundirse: (1) Paraguay <strong>dejó de estar cerrado</strong> al mundo tras 1842-1844, pero (2) el Estado <strong>siguió controlando</strong> qué se exportaba, a qué precio y quién se beneficiaba, evitando así que el capital extranjero —sobre todo británico— penetrara y subordinara la economía nacional como ocurrió en gran parte de la región.</p>
+
+  <h3>Industrias durante la época de Don Carlos Antonio López</h3>
+  <div class="industria">
+    <h4>Fundición de Hierro de Ybycuí</h4>
+    <p>Complejo siderúrgico que produjo herramientas, maquinaria, implementos agrícolas y material bélico, permitiendo al Paraguay avanzar hacia una autosuficiencia industrial inédita en la región.</p>
+  </div>
+  <div class="industria">
+    <h4>Telégrafo</h4>
+    <p>Se instalaron las primeras líneas telegráficas del país, mejorando las comunicaciones internas del Estado y su capacidad administrativa y militar.</p>
+  </div>
+  <div class="industria">
+    <h4>Aparato estatal naviero</h4>
+    <p>Construcción de astilleros y barcos de vapor propios (como el <em>Ypora</em> y el <em>Tacuarí</em>), que dieron al Paraguay una flota fluvial propia, clave para su comercio y para su defensa posterior en la Guerra de la Triple Alianza.</p>
+  </div>
+  <p>A esto se sumaron otras grandes obras públicas, como el <strong>Ferrocarril Nacional</strong> (primer tramo Asunción-Trinidad, inaugurado en 1861), el Palacio de Gobierno (hoy Palacio de López), la Catedral de Asunción y el Panteón Nacional de los Héroes.</p>
+
+  <h3>Conflictos internacionales resueltos por la diplomacia</h3>
+  <p>Carlos Antonio López enfrentó serias crisis diplomáticas sin llegar a la guerra, demostrando una notable habilidad negociadora:</p>
+  <ul>
+    <li><strong>Caso del barco Water Witch (Estados Unidos):</strong> incidente diplomático con Washington derivado del intento estadounidense de explorar los ríos interiores paraguayos sin autorización, lo que generó tensión bilateral resuelta finalmente por la vía negociada.</li>
+    <li><strong>Caso Canstatt (Gran Bretaña):</strong> disputa diplomática con el Reino Unido, también resuelta mediante negociación, evitando una escalada que hubiera sido gravemente perjudicial para el Paraguay dado el poderío naval británico.</li>
+  </ul>
+  <p>Estos episodios muestran que, a diferencia del aislamiento casi total de Francia, López debió ejercer una diplomacia activa y calculada frente a las grandes potencias, equilibrando la apertura del país con la defensa firme de su soberanía.</p>
+
+  <h3>Reconocimiento internacional de la independencia</h3>
+  <p><strong>Brasil</strong> reconoció la independencia paraguaya en 1844; <strong>Argentina</strong> lo hizo formalmente recién en 1852, tras la caída de Juan Manuel de Rosas (Tratado Derqui-Varela). López también gestionó tratados de libre navegación de los ríos Paraná y Paraguay, consolidando la posición internacional del país antes del estallido de la Guerra de la Triple Alianza.</p>
+</div>
+
+<!-- UNIDAD 3 -->
+<div class="card" id="unidad3">
+  <span class="badge">UNIDAD 3</span>
+  <h2>Francisco Solano López y la Guerra de la Triple Alianza</h2>
+
+  <h3>Francisco Solano López y el equilibrio regional</h3>
+  <p>Francisco Solano López asumió la presidencia en 1862 tras la muerte de su padre. Su política exterior se articuló en torno a la <strong>doctrina del equilibrio regional</strong>: consideraba que la independencia de Uruguay era vital como "estado tapón" entre Argentina y Brasil, garantizando el acceso paraguayo a los ríos y al comercio exterior. Advirtió que cualquier ocupación armada de Uruguay por parte de sus vecinos rompería ese equilibrio y sería vista como una declaración de guerra.</p>
+
+  <h3>Cronología del conflicto</h3>
+  <ol>
+    <li><strong>Crisis uruguaya (1864):</strong> guerra civil entre Blancos y Colorados; intervención armada de Brasil en apoyo de Venancio Flores; pedido de auxilio del gobierno Blanco a López.</li>
+    <li><strong>Ruptura (agosto-noviembre 1864):</strong> ultimátum paraguayo a Brasil; captura del buque <em>Marqués de Olinda</em>; inicio de las hostilidades y Campaña de Mato Grosso.</li>
+    <li><strong>Invasión a Corrientes (1865):</strong> al negarse Argentina al paso de tropas paraguayas, López invade territorio argentino, lo que sella la firma del <strong>Tratado Secreto de la Triple Alianza</strong> (1º de mayo de 1865) entre Argentina, Brasil y el nuevo gobierno uruguayo de Flores.</li>
+    <li><strong>Derrotas iniciales:</strong> destrucción de la flota paraguaya en Riachuelo; capitulación en Uruguayana.</li>
+    <li><strong>Campaña de Humaitá (1866-1868):</strong> guerra de posiciones; victoria defensiva de Curupayty; batalla de Tuyutí; caída final de la fortaleza de Humaitá.</li>
+    <li><strong>"Diciembre Negro" (1868):</strong> batallas de Ytororó, Ávay y Lomas Valentinas; caída y saqueo de Asunción bajo el avance del Marqués de Caxias.</li>
+    <li><strong>Campaña de las Cordilleras (1869-1870):</strong> resistencia final con un ejército integrado mayormente por ancianos, mujeres y niños, ya bajo el mando aliado del Conde d'Eu; batalla de Acosta Ñu (agosto de 1869).</li>
+    <li><strong>Cerro Corá (1º de marzo de 1870):</strong> muerte de Francisco Solano López; fin de la guerra.</li>
+  </ol>
+
+  <h3>El Tratado Secreto de la Triple Alianza</h3>
+  <p>Es una fuente clave para el examen: estableció la alianza ofensiva y defensiva de los tres países, fijó el mando militar en Bartolomé Mitre, definió el futuro reparto de límites territoriales (artículo 16) y comprometió a los aliados a no deponer las armas hasta derrocar al gobierno paraguayo, manteniéndose secreto hasta el final de la guerra.</p>
+  <blockquote>"El Tratado es secreto, la sesión es secreta, sólo la ignominia es pública."<cite>Diario <em>La América</em>, Buenos Aires, tras filtrarse el pacto</cite></blockquote>
+
+  <h3>Interpretaciones historiográficas contrastadas</h3>
+  <p>Es fundamental para el parcial reconocer que existen lecturas distintas sobre las causas y responsabilidades de la guerra:</p>
+  <ul>
+    <li><strong>Efraín Cardozo:</strong> atribuye la guerra a un error de cálculo diplomático de López al malinterpretar el "equilibrio platense".</li>
+    <li><strong>Julio César Chaves:</strong> defiende la legitimidad de la reacción paraguaya frente al expansionismo brasileño y la complicidad porteña.</li>
+    <li><strong>Oscar Creydt:</strong> enmarca el conflicto como una agresión del capitalismo internacional contra un modelo de desarrollo autónomo paraguayo.</li>
+    <li><strong>Julio José Chiavenato:</strong> caracteriza la guerra como un genocidio planificado contra el pueblo paraguayo.</li>
+  </ul>
+
+  <h3>Consecuencias de la guerra</h3>
+  <table>
+    <tr><th>Dimensión</th><th>Impacto principal</th></tr>
+    <tr><td>Demográfica</td><td>Diezmo drástico de la población, especialmente masculina; país "sin hombres" al finalizar la guerra</td></tr>
+    <tr><td>Territorial</td><td>Pérdida de extensos territorios en beneficio de Brasil y Argentina, fijados en tratados de límites posteriores</td></tr>
+    <tr><td>Económica</td><td>Destrucción del aparato productivo estatal (Estancias de la Patria, fundición de Ybycuí, ferrocarril); transición forzada al libre cambio y a la dependencia de capitales extranjeros</td></tr>
+    <tr><td>Política</td><td>Sanción de la Constitución liberal de 1870 y posterior surgimiento del bipartidismo colorado-liberal (1887)</td></tr>
+  </table>
+</div>
+
+<!-- PROTAGONISTAS -->
+<div class="card" id="protagonistas">
+  <h2>👤 Fichas de protagonistas</h2>
+
+  <p style="font-size:.85rem;color:#666;"><em>Organizadas por unidad para facilitar el repaso.</em></p>
+
+  <h3>Unidad 1 — Independencia Nacional</h3>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U1</span>Bernardo de Velasco</h4>
+    <p>Último gobernador español del Paraguay. Fue depuesto sin derramamiento de sangre en la noche del 14 al 15 de mayo de 1811 tras el golpe cívico-militar liderado por Pedro Juan Caballero. Antes había sido derrotado indirectamente en Cerro Porteño, batalla de la que huyó del campo al inicio del combate.</p>
+  </div>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U1</span>José de Espínola y Peña</h4>
+    <p>Emisario enviado por la Junta de Buenos Aires para obtener el reconocimiento y sometimiento del Paraguay a la nueva autoridad porteña. Logró apoyo en Pilar, pero al llegar a Asunción el gobernador Velasco intentó confinarlo en Concepción; simulando obediencia, escapó de regreso a Buenos Aires. Su fracaso diplomático fue el antecedente directo de la expedición militar de Belgrano.</p>
+  </div>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U1</span>Manuel Belgrano</h4>
+    <p>Vocal de la Junta de Mayo de 1810; comandó la expedición militar de unos 700 hombres que intentó someter al Paraguay y fue derrotado en Cerro Porteño y Tacuarí en 1811, debiendo evacuar el territorio paraguayo.</p>
+  </div>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U1</span>Fulgencio Yegros (1780-1821)</h4>
+    <p>Militar, participante clave del golpe de mayo de 1811, presidente de la Junta Superior Gubernativa y luego cónsul junto a Francia. Ejecutado en 1821 tras ser acusado de conspirar contra la Dictadura.</p>
+  </div>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U1</span>Pedro Juan Caballero (1786-1821)</h4>
+    <p>Líder militar del golpe cívico-militar de mayo de 1811. Integrante de la Junta Superior Gubernativa. Opositor a la dictadura perpetua en 1816; se suicidó en prisión en 1821.</p>
+  </div>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U1</span>Fernando de la Mora</h4>
+    <p>Integrante de la Junta Superior Gubernativa de 1811 junto a Yegros, Francia, Caballero y Bogarín. Firmante de la nota del 20 de julio de 1811 dirigida a la Junta de Buenos Aires.</p>
+  </div>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U1</span>Francisco Xavier Bogarín</h4>
+    <p>Presbítero e integrante de la primera Junta Superior Gubernativa de 1811, representando el peso institucional del clero en el proceso independentista paraguayo.</p>
+  </div>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U1</span>Juan Valeriano de Zevallos</h4>
+    <p>Capitán español que actuó como diputado adjunto junto al Dr. Francia en el Triunvirato constituido el 16 de mayo de 1811, junto al gobernador Velasco.</p>
+  </div>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U1</span>Mariano Antonio Molas</h4>
+    <p>Diputado que en 1811 impulsó la propuesta de suspender el reconocimiento a las Cortes de Cádiz (declaración tácita de independencia). Años después, en el Congreso de 1816, se opuso valientemente a la Dictadura Perpetua, calificándola de "monarquía con máscara republicana", lo que le costó una larga prisión.</p>
+  </div>
+
+  <h3>Unidad 2 — Dr. Francia y Carlos Antonio López</h3>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U2</span>José Gaspar Rodríguez de Francia (1766-1840)</h4>
+    <p>Doctor en Teología por la Universidad de Córdoba, abogado, ideólogo de la independencia. Cónsul (1813), Dictador Temporal (1814) y Dictador Perpetuo (1816-1840). Modelo de gobierno inspirado en la Roma republicana.</p>
+  </div>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U2</span>José Gervasio Artigas</h4>
+    <p>Caudillo oriental (uruguayo) que, tras rebelarse contra él su lugarteniente Francisco Ramírez, solicitó asilo a Francia. Fue recibido humanitariamente pero confinado en Curuguaty con una pensión estatal, sin permitírsele influir en la política exterior paraguaya.</p>
+  </div>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U2</span>Carlos Antonio López (1792-1862)</h4>
+    <p>Abogado, cónsul (1841) y primer Presidente Constitucional del Paraguay (1844-1862, reelecto en 1854 y 1857). Impulsó la modernización técnica del país: ferrocarril, telégrafo, fundición de Ybycuí, apertura comercial regulada y diplomacia activa.</p>
+  </div>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U2</span>Mariano Roque Alonso</h4>
+    <p>Cónsul junto a Carlos Antonio López entre 1841 y 1844, en el período de transición inmediatamente posterior a la muerte de Francia, hasta la sanción de la Ley de Administración Política de 1844.</p>
+  </div>
+
+  <h3>Unidad 3 — Solano López y la Guerra de la Triple Alianza</h3>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U3</span>Francisco Solano López (1827-1870)</h4>
+    <p>Hijo de Carlos Antonio López, mariscal y presidente desde 1862. Sostuvo la doctrina del equilibrio regional en el Plata. Condujo al país a la Guerra de la Triple Alianza (1864-1870), en la que murió combatiendo en Cerro Corá.</p>
+  </div>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U3</span>Elisa Lynch</h4>
+    <p>Compañera de Francisco Solano López durante la guerra, de origen irlandés. Figura controvertida de fuerte peso social y político en el entorno del Mariscal; acompañó la resistencia hasta las etapas finales del conflicto.</p>
+  </div>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U3</span>Bartolomé Mitre</h4>
+    <p>Presidente de Argentina durante la Guerra de la Triple Alianza; comandante en jefe de las fuerzas aliadas según el Tratado Secreto de 1865.</p>
+  </div>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U3</span>Venancio Flores</h4>
+    <p>Líder del Partido Colorado uruguayo, apoyado por Argentina y Brasil contra el gobierno Blanco de Montevideo; su triunfo en 1865 fue el detonante inmediato del conflicto regional.</p>
+  </div>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U3</span>Marqués de Caxias</h4>
+    <p>Comandante brasileño que dirigió la campaña de Pikysyry, evitando las defensas paraguayas frontales mediante el desembarco por el Chaco, y condujo el avance aliado que culminó con la toma y el saqueo de Asunción en 1869.</p>
+  </div>
+  <div class="protagonist">
+    <h4><span class="unit-tag">U3</span>Conde d'Eu</h4>
+    <p>Noble francés casado con la princesa Isabel de Brasil; asumió el mando en jefe de las fuerzas aliadas en la etapa final de la guerra, al frente de la Campaña de las Cordilleras que culminó con la muerte de Solano López en Cerro Corá.</p>
+  </div>
+</div>
+
+<!-- GLOSARIO -->
+<div class="card" id="glosario">
+  <h2>📖 Glosario de términos clave</h2>
+  <input type="text" class="searchbox" id="glosarioSearch" placeholder="🔍 Buscar término...">
+  <div id="glosarioList">
+    <p class="gitem"><strong>Puerto Preciso:</strong> monopolio comercial impuesto por Buenos Aires en época colonial, que obligaba al comercio paraguayo a pasar y tributar en el puerto bonaerense.</p>
+    <p class="gitem"><strong>Cabildo Abierto:</strong> asamblea vecinal convocada para deliberar decisiones de gobierno excepcionales, como la de Buenos Aires en mayo de 1810.</p>
+    <p class="gitem"><strong>Junta de Gobierno:</strong> órgano colegiado que asumió el poder ejecutivo tras la caída del sistema virreinal, primero en Buenos Aires (1810) y luego en Paraguay (1811).</p>
+    <p class="gitem"><strong>Consulado:</strong> forma de gobierno bicéfala (dos cónsules) adoptada en 1813, inspirada en el modelo romano; también el período de gobierno compartido de C. A. López y M. R. Alonso (1841-1844).</p>
+    <p class="gitem"><strong>Dictadura Temporal:</strong> régimen instaurado en 1814, con Francia como Dictador Supremo por un período de 5 años.</p>
+    <p class="gitem"><strong>Dictadura Perpetua:</strong> régimen instaurado en 1816, que otorgó a Francia el poder de por vida.</p>
+    <p class="gitem"><strong>Reglamento de Gobierno de 1813:</strong> texto de 17 artículos aprobado por el Segundo Congreso Nacional; considerado por algunos juristas como la primera Constitución paraguaya.</p>
+    <p class="gitem"><strong>Estancias de la Patria:</strong> establecimientos ganaderos de propiedad estatal creados durante el gobierno de Francia.</p>
+    <p class="gitem"><strong>Voluntad general:</strong> concepto filosófico de Jean-Jacques Rousseau, tomado por Francia para legitimar la concentración del poder en un "jefe supremo" en situaciones de emergencia.</p>
+    <p class="gitem"><strong>Estatuto de Administración (1842):</strong> documento organizativo sancionado por C. A. López, considerado un paso previo a una constitución propiamente dicha.</p>
+    <p class="gitem"><strong>Libertad de vientres:</strong> ley de 1842 que decretó que los hijos de esclavos nacidos en adelante serían libres, iniciando la abolición gradual de la esclavitud en Paraguay.</p>
+    <p class="gitem"><strong>Monopolio fiscal:</strong> control estatal sobre la exportación de determinados productos (yerba, tabaco) que subordinaba el comercio privado a los intereses del erario público, aplicado por C. A. López tras la apertura de puertos.</p>
+    <p class="gitem"><strong>Fundición de Ybycuí:</strong> complejo siderúrgico estatal que producía herramientas, maquinaria y material bélico durante el gobierno de C. A. López.</p>
+    <p class="gitem"><strong>Caso Water Witch:</strong> incidente diplomático con Estados Unidos por la exploración no autorizada de ríos paraguayos, resuelto por la vía negociada.</p>
+    <p class="gitem"><strong>Caso Canstatt:</strong> disputa diplomática con Gran Bretaña resuelta mediante negociación durante el gobierno de C. A. López.</p>
+    <p class="gitem"><strong>Equilibrio regional / equilibrio platense:</strong> doctrina de política exterior de Solano López que sostenía que la independencia de Uruguay era necesaria para evitar el dominio de Argentina o Brasil sobre la cuenca del Plata.</p>
+    <p class="gitem"><strong>Tratado Secreto de la Triple Alianza:</strong> pacto firmado el 1º de mayo de 1865 entre Argentina, Brasil y Uruguay, que estableció la alianza militar contra el gobierno paraguayo.</p>
+    <p class="gitem"><strong>Marqués de Olinda:</strong> buque mercante brasileño capturado por Paraguay en noviembre de 1864, hecho que marcó el inicio formal de las hostilidades.</p>
+    <p class="gitem"><strong>Cerro Corá:</strong> localidad donde se libró la batalla final de la guerra (1º de marzo de 1870) y donde murió Francisco Solano López.</p>
+    <p class="gitem"><strong>Constitución de 1870:</strong> primera constitución liberal-republicana del Paraguay, sancionada tras la guerra, con división de poderes y declaración de derechos individuales.</p>
+    <p class="gitem"><strong>Bipartidismo colorado-liberal:</strong> sistema político surgido en 1887 con la fundación de la Asociación Nacional Republicana (Colorado) y el Centro Democrático (luego Partido Liberal).</p>
+  </div>
+</div>
+
+<!-- FLASHCARDS -->
+<div class="card" id="flashcards">
+  <h2>🃏 Tarjetas de memorización</h2>
+  <p>Hacé clic en cada tarjeta para ver la respuesta. Ideal para repasar fechas y datos concretos.</p>
+  <div class="flash-wrap" id="flashWrap"></div>
+</div>
+
+<!-- QUIZ -->
+<div class="card" id="quiz">
+  <h2>✅ Autoevaluación rápida</h2>
+  <p>Respondé y recibí retroalimentación inmediata. Podés repetir las veces que quieras.</p>
+  <div id="quizContainer"></div>
+</div>
+
+<!-- EXAMEN / GABARITO -->
+<div class="card" id="examen">
+  <h2>📝 Simulacro de examen parcial (con gabarito)</h2>
+  <p><strong>64 preguntas</strong> de opción múltiple que cubren en profundidad las tres unidades. Respondé todo y presioná <strong>"Corregir y ver gabarito"</strong> para ver tu puntaje y la clave completa de respuestas correctas.</p>
+  <div id="examContainer"></div>
+  <button class="action" onclick="corregirExamen()">Corregir y ver gabarito</button>
+  <div id="examResult"></div>
+  <div class="gabarito" id="gabaritoBox">
+    <h3>📋 Gabarito — Clave de respuestas</h3>
+    <ol id="gabaritoList"></ol>
+  </div>
+</div>
+
+</main>
+
+<footer>Material de repaso elaborado en base al programa de la cátedra Historia Política del Paraguay (Prof. Abog. Francisco Daniel Llamas Gómez, 2024), reorganizado por unidades temáticas. Uso académico personal.</footer>
+
+<script>
+document.getElementById('glosarioSearch').addEventListener('input', e=>{
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll('#glosarioList .gitem').forEach(p=>{
+    p.style.display = p.textContent.toLowerCase().includes(q) ? 'block':'none';
+  });
+});
+
+const flashData = [
+ ["¿Cuándo se firmó la Declaración de Independencia de EE.UU.?","4 de julio de 1776, en el Congreso de Filadelfia"],
+ ["¿Quiénes son los tres próceres latinoamericanos que pasaron por Londres?","Francisco de Miranda, Simón Bolívar y José de San Martín"],
+ ["¿Quién comandó la flota inglesa que invadió el Río de la Plata en 1806?","El Comodoro Sir Home Popham"],
+ ["¿Quién presidió la Junta de Gobierno tras la Revolución de Mayo?","El coronel Cornelio Saavedra"],
+ ["¿Quién fue enviado a negociar el reconocimiento del Paraguay por Buenos Aires y fracasó?","José de Espínola y Peña"],
+ ["¿En qué batalla de enero de 1811 fue derrotado Belgrano?","Cerro Porteño (Paraguarí)"],
+ ["¿En qué río se libró la segunda derrota de Belgrano?","En el río Tacuary (marzo de 1811)"],
+ ["¿Cuándo se produjo la Gesta de la Independencia del Paraguay?","Noche del 14 al 15 de mayo de 1811"],
+ ["¿Quién lideró el golpe cívico-militar contra Velasco?","El capitán Pedro Juan Caballero"],
+ ["¿Quién era el gobernador español depuesto en mayo de 1811?","Bernardo de Velasco"],
+ ["¿Quién propuso en 1811 no reconocer a las Cortes de Cádiz?","El diputado Mariano Antonio Molas"],
+ ["¿Cuándo fue electo Francia Dictador Temporal?","3 de octubre de 1814, por 5 años"],
+ ["¿Cuándo se proclamó a Francia Dictador Perpetuo?","30 de mayo de 1816"],
+ ["¿Qué le sucedió a Fulgencio Yegros en 1821?","Fue fusilado tras ser acusado de conspirar contra la Dictadura"],
+ ["¿Qué caudillo uruguayo recibió asilo de Francia en Curuguaty?","José Gervasio Artigas"],
+ ["¿Cuándo murió el Dr. Francia?","20 de septiembre de 1840"],
+ ["¿Quiénes ejercieron el Consulado tras la muerte de Francia?","Carlos Antonio López y Mariano Roque Alonso (1841-1844)"],
+ ["¿Qué ley de 1842 inició la abolición gradual de la esclavitud?","La Ley de Libertad de Vientres"],
+ ["¿Qué puertos se habilitaron durante el gobierno de C. A. López?","Pilar e Itapúa"],
+ ["¿Qué produjo la Fundición de Hierro de Ybycuí?","Herramientas, maquinaria, implementos agrícolas y material bélico"],
+ ["¿Qué fue el caso Water Witch?","Un conflicto diplomático con Estados Unidos, resuelto por vía negociada"],
+ ["¿Qué doctrina sostenía Solano López sobre Uruguay?","La doctrina del equilibrio regional: Uruguay como estado tapón"],
+ ["¿Qué buque fue capturado en noviembre de 1864?","El Marqués de Olinda, buque mercante brasileño"],
+ ["¿Cuándo se firmó el Tratado Secreto de la Triple Alianza?","1º de mayo de 1865, en Buenos Aires"],
+ ["¿Quién comandó en jefe las fuerzas aliadas al inicio de la guerra?","El presidente argentino Bartolomé Mitre"],
+ ["¿Quién dirigió la campaña de Pikysyry y la toma de Asunción?","El Marqués de Caxias"],
+ ["¿Quién asumió el mando aliado en la etapa final de la guerra?","El Conde d'Eu"],
+ ["¿Quién fue la compañera de Solano López durante la guerra?","Elisa Lynch"],
+ ["¿Dónde y cuándo murió Francisco Solano López?","En Cerro Corá, el 1º de marzo de 1870"],
+ ["¿Cuándo se sancionó la Constitución de posguerra?","25 de noviembre de 1870"],
+ ["¿En qué año se fundaron el Partido Colorado y el Liberal?","En 1887"]
+];
+const flashWrap = document.getElementById('flashWrap');
+flashData.forEach(([q,a])=>{
+  const div = document.createElement('div');
+  div.className='flashcard';
+  div.innerHTML = `<div class="flash-inner">
+      <div class="flash-face flash-front">${q}</div>
+      <div class="flash-face flash-back">${a}</div>
+    </div>`;
+  div.addEventListener('click',()=>div.classList.toggle('flipped'));
+  flashWrap.appendChild(div);
+});
+
+const quizData = [
+ {q:"¿Quién fue el ideólogo de la independencia nacional del Paraguay?",opts:["Carlos Antonio López","José Gaspar Rodríguez de Francia","Fulgencio Yegros","Pedro Juan Caballero"],correct:1},
+ {q:"¿Qué país intervino a favor de la independencia de EE.UU. en 1776?",opts:["España y Francia","Portugal","Rusia","Prusia"],correct:0},
+ {q:"¿Quién comandó la expedición militar que fue derrotada en Cerro Porteño y Tacuarí?",opts:["Cornelio Saavedra","Manuel Belgrano","Bartolomé Mitre","José de San Martín"],correct:1},
+ {q:"¿Qué estableció el Congreso de 1816?",opts:["El Consulado","La Dictadura Perpetua de Francia","La Constitución de 1870","La Ley de venta de tierras"],correct:1},
+ {q:"¿Qué caracterizó la apertura comercial de C. A. López?",opts:["Libre comercio total sin intervención estatal","Monopolio fiscal estatal sobre yerba y tabaco","Cierre total de los puertos","Privatización de la fundición de Ybycuí"],correct:1},
+ {q:"¿Qué evento marcó el inicio de la Guerra de la Triple Alianza?",opts:["La batalla de Riachuelo","La captura del Marqués de Olinda","El Tratado Derqui-Varela","La muerte de Carlos Antonio López"],correct:1},
+ {q:"¿En qué batalla murió Francisco Solano López?",opts:["Curupayty","Tuyutí","Cerro Corá","Acosta Ñu"],correct:2},
+ {q:"¿En qué año se fundaron los partidos Colorado y Liberal?",opts:["1870","1878","1887","1900"],correct:2}
+];
+const quizContainer = document.getElementById('quizContainer');
+quizData.forEach((item,i)=>{
+  const div = document.createElement('div');
+  div.className='quiz-q';
+  div.innerHTML = `<p class="question">${i+1}. ${item.q}</p>` +
+    item.opts.map((o,j)=>`<button class="opt" data-i="${i}" data-j="${j}">${o}</button>`).join('');
+  quizContainer.appendChild(div);
+});
+quizContainer.addEventListener('click', e=>{
+  if(!e.target.classList.contains('opt')) return;
+  const qi = +e.target.dataset.i, oi = +e.target.dataset.j;
+  const qDiv = e.target.closest('.quiz-q');
+  const opts = qDiv.querySelectorAll('.opt');
+  opts.forEach(o=>o.classList.add('disabled'));
+  opts[quizData[qi].correct].classList.add('correct');
+  if(oi !== quizData[qi].correct) e.target.classList.add('wrong');
+});
+
+const examData = [
+ {q:"¿Quiénes rechazaron la segunda invasión inglesa de 1807?",opts:["Los propios vecinos de Buenos Aires", "Tropas enviadas desde España", "El ejército paraguayo en solitario", "Fuerzas portuguesas"],correct:0},
+ {q:"¿Qué modelo histórico inspiró institucionalmente al Dr. Francia?",opts:["La Roma republicana", "La monarquía francesa", "El Imperio Otomano", "La república veneciana"],correct:0},
+ {q:"¿Cuántos hombres comandaba Belgrano en su expedición al Paraguay?",opts:["Aproximadamente 700", "Aproximadamente 2.000", "Aproximadamente 300", "Aproximadamente 5.000"],correct:0},
+ {q:"¿Qué emisario de Buenos Aires fracasó en su misión ante el gobernador Velasco?",opts:["Manuel Belgrano", "José de Espínola y Peña", "Nicolás de Herrera", "Nicolás Rodríguez Peña"],correct:1},
+ {q:"¿Cuál era la estructura social predominante en la colonia según el temario?",opts:["Una jerarquía piramidal (peninsulares, criollos, mestizos, indígenas, esclavos)", "Una sociedad totalmente igualitaria", "Un sistema feudal europeo", "Una organización tribal"],correct:0},
+ {q:"¿Cuántos hombres de Curuguaty participaron del golpe de mayo de 1811?",opts:["34", "100", "10", "250"],correct:0},
+ {q:"¿Quién comandó directamente el golpe cívico-militar de mayo de 1811?",opts:["El capitán Pedro Juan Caballero", "El Dr. Francia", "Fulgencio Yegros", "Fernando de la Mora"],correct:0},
+ {q:"¿Quién huyó a Córdoba durante la primera invasión inglesa de 1806?",opts:["El virrey Rafael de Sobremonte", "Bernardo de Velasco", "Manuel Belgrano", "Cornelio Saavedra"],correct:0},
+ {q:"¿Quién fue depuesto en la Gesta de la Independencia de mayo de 1811?",opts:["Bernardo de Velasco", "Juan Valeriano de Zevallos", "Fulgencio Yegros", "Pedro Juan Caballero"],correct:0},
+ {q:"¿Cuántos diputados participaron en el Primer Congreso Nacional?",opts:["261", "1.000", "50", "500"],correct:0},
+ {q:"¿Cuándo se firmó el Acuerdo de reconocimiento ambiguo con Buenos Aires?",opts:["12 de octubre de 1811", "30 de septiembre de 1813", "25 de noviembre de 1842", "1852"],correct:0},
+ {q:"¿Quién propuso en 1811 no reconocer a las Cortes de Cádiz?",opts:["El diputado Mariano Antonio Molas", "Manuel Ibáñez", "Fulgencio Yegros", "Pedro Juan Caballero"],correct:0},
+ {q:"¿Quiénes integraron la primera Junta Superior Gubernativa de 1811?",opts:["Yegros, Francia, Caballero, Bogarín y De la Mora", "Solano López, Mitre y Flores", "Velasco, Zevallos y Espínola", "Molas, Ibáñez y Maíz"],correct:0},
+ {q:"¿En qué localidad logró Espínola y Peña reunir un cabildo favorable?",opts:["Pilar", "Concepción", "Villarrica", "Itapúa"],correct:0},
+ {q:"¿A qué localidad quiso confinar Velasco a Espínola y Peña?",opts:["Concepción", "Encarnación", "Villa Rica", "Ñeembucú"],correct:0},
+ {q:"¿Qué filósofo influyó ideológicamente en Francia mediante el concepto de 'voluntad general'?",opts:["John Locke", "Montesquieu", "Jean-Jacques Rousseau", "Thomas Hobbes"],correct:2},
+ {q:"¿Cuándo se reunió el Primer Congreso Nacional del Paraguay?",opts:["17 de junio de 1811", "30 de septiembre de 1813", "3 de octubre de 1814", "30 de mayo de 1816"],correct:0},
+ {q:"¿Qué compromiso asumió Belgrano tras el combate de Tacuarí?",opts:["Evacuar definitivamente el territorio paraguayo", "Firmar la independencia del Paraguay", "Anexar el Paraguay a Buenos Aires", "Retirarse solo temporalmente"],correct:0},
+ {q:"¿Qué estableció el Reglamento de Gobierno de 1813?",opts:["El Consulado, con Francia y Yegros como cónsules", "La Dictadura Perpetua", "La Constitución liberal de 1870", "El bipartidismo político"],correct:0},
+ {q:"¿Qué oficiales paraguayos participaron en la defensa de Buenos Aires contra los ingleses?",opts:["Fulgencio Yegros y Fernando de la Mora, entre otros", "Solano López y Carlos A. López", "Mitre y Flores", "Artigas y Ramírez"],correct:0},
+ {q:"¿Qué instituto de educación superior suprimió Francia en 1822?",opts:["El Real Colegio Seminario de San Carlos", "La Universidad de Córdoba", "La Academia Militar", "El Colegio de la Merced"],correct:0},
+ {q:"¿Qué caracterizaba a la educación primaria bajo Francia?",opts:["Era obligatoria y gratuita", "Era exclusiva para criollos", "No existía instrucción formal", "Solo se enseñaba religión"],correct:0},
+ {q:"¿Qué doctrina de política exterior sostenía Solano López?",opts:["El equilibrio regional en la cuenca del Plata", "Aislamiento absoluto", "La anexión de Uruguay", "La neutralidad total"],correct:0},
+ {q:"¿A qué se debían las sillas curules bautizadas 'César' y 'Pompeyo'?",opts:["Representaban la lucha de poder entre Francia y Yegros en el Consulado", "Eran símbolos religiosos", "Representaban a España y Portugal", "Eran para los diputados españoles"],correct:0},
+ {q:"¿Qué obra de ingeniería inauguró Carlos Antonio López en 1861?",opts:["El primer tramo del Ferrocarril Nacional", "El Palacio de López", "El Panteón de los Héroes", "La Catedral de Asunción"],correct:0},
+ {q:"¿Qué actitud mantuvo Francia frente a la guerra civil argentina?",opts:["Neutralidad estricta", "Alianza con Buenos Aires", "Intervención militar directa", "Apoyo a los caudillos federales"],correct:0},
+ {q:"¿Qué periódico oficial impulsó C. A. López para defender la soberanía nacional?",opts:["El Paraguayo Independiente", "La Nación", "El Cabichuí", "La Semana"],correct:0},
+ {q:"¿Qué conspiración reprimió Francia entre 1820 y 1821?",opts:["La Gran Conspiración contra su gobierno", "Un intento de invasión brasileña", "Una rebelión indígena", "Un motín militar en Itapúa"],correct:0},
+ {q:"¿Cuándo se ratificó solemnemente el Acta de la Independencia Nacional?",opts:["25 de noviembre de 1842", "17 de junio de 1811", "3 de octubre de 1814", "1844"],correct:0},
+ {q:"¿Qué buscaba evitar el monopolio fiscal de López sobre el comercio exterior?",opts:["La penetración del capital mercantilista británico", "La competencia con Argentina", "El contrabando interno", "La inflación monetaria"],correct:0},
+ {q:"¿Qué produjo la Fundición de Hierro de Ybycuí?",opts:["Herramientas, maquinaria y material bélico", "Textiles y telas", "Alimentos enlatados", "Papel y tinta"],correct:0},
+ {q:"¿Cómo murió Pedro Juan Caballero en 1821?",opts:["Se suicidó en prisión", "Fue fusilado públicamente", "Murió en combate", "Falleció de enfermedad"],correct:0},
+ {q:"¿Qué fue el caso Water Witch?",opts:["Un conflicto con Estados Unidos por la exploración de ríos paraguayos", "Una guerra con Brasil", "Un tratado con Bolivia", "Una crisis con Chile"],correct:0},
+ {q:"¿Cuándo fue proclamado Francia Dictador Perpetuo?",opts:["30 de mayo de 1816", "3 de octubre de 1814", "20 de septiembre de 1840", "1821"],correct:0},
+ {q:"¿Qué ley de 1842 inició la abolición gradual de la esclavitud?",opts:["Ley de Libertad de Vientres", "Ley de Administración Política", "Estatuto de Administración", "Ley de Venta de Tierras"],correct:0},
+ {q:"¿Por cuántos años fue electo Francia como Dictador Temporal?",opts:["5 años", "10 años", "2 años", "Vitalicio desde el inicio"],correct:0},
+ {q:"¿Qué caracterizó la apertura comercial de C. A. López?",opts:["Monopolio fiscal estatal sobre yerba y tabaco", "Libre comercio total sin intervención estatal", "Cierre total de los puertos", "Privatización de la fundición de Ybycuí"],correct:0},
+ {q:"¿En qué año asumió la presidencia Francisco Solano López?",opts:["1862", "1852", "1844", "1870"],correct:0},
+ {q:"¿Qué avance tecnológico en comunicaciones instaló López?",opts:["El telégrafo", "El teléfono", "La radio", "El correo aéreo"],correct:0},
+ {q:"¿Qué tramo cubría el primer Ferrocarril Nacional?",opts:["Asunción-Trinidad", "Asunción-Villarrica", "Asunción-Encarnación", "Asunción-Concepción"],correct:0},
+ {q:"¿Qué cargo ocupó Francia entre 1813 y 1814, antes de ser Dictador?",opts:["Presidente", "Cónsul", "Rey", "Gobernador"],correct:1},
+ {q:"¿Qué buques de vapor construyó el aparato naviero estatal de López?",opts:["El Ypora y el Tacuarí", "El Marqués de Olinda y el Riachuelo", "El Humaitá y el Curupayty", "El Cerro Corá y el Acosta Ñu"],correct:0},
+ {q:"¿Qué países integraron la Triple Alianza?",opts:["Argentina, Brasil y Uruguay", "Argentina, Brasil y Bolivia", "Brasil, Chile y Uruguay", "Argentina, Chile y Brasil"],correct:0},
+ {q:"¿Qué partidos se enfrentaban en la guerra civil uruguaya de 1864?",opts:["Blancos y Colorados", "Federales y Unitarios", "Whigs y Tories", "Conservadores y Liberales"],correct:0},
+ {q:"¿Cómo estaba compuesto el ejército paraguayo en la Campaña de las Cordilleras?",opts:["Mayormente por ancianos, mujeres y niños", "Por tropas regulares brasileñas capturadas", "Por mercenarios europeos", "Por indígenas del Chaco exclusivamente"],correct:0},
+ {q:"¿Qué ocurrió territorialmente tras la derrota paraguaya?",opts:["Pérdida de extensos territorios en favor de Brasil y Argentina", "Anexión completa al Brasil", "Expansión territorial hacia Bolivia", "No hubo cambios territoriales"],correct:0},
+ {q:"¿Qué ocurrió con Asunción a inicios de 1869?",opts:["Fue tomada y saqueada por los aliados", "Fue liberada definitivamente", "Se convirtió en capital neutral", "Fue destruida totalmente por un incendio"],correct:0},
+ {q:"¿Qué batalla de 1866-1868 se considera la peor derrota aliada de la guerra?",opts:["Curupayty", "Ytororó", "Ávay", "Acosta Ñu"],correct:0},
+ {q:"¿Qué campaña ofensiva inició Paraguay tras capturar el Marqués de Olinda?",opts:["La Campaña de Mato Grosso", "La Campaña de Humaitá", "La Campaña de Pikysyry", "La Campaña de las Cordilleras"],correct:0},
+ {q:"¿Qué diario denunció el Tratado Secreto al filtrarse su contenido?",opts:["La América, de Buenos Aires", "El Paraguayo Independiente", "El Semanario", "La Nación Argentina"],correct:0},
+ {q:"¿Cuándo envió López un ultimátum a Brasil?",opts:["Agosto de 1864", "Enero de 1865", "Noviembre de 1864", "Mayo de 1865"],correct:0},
+ {q:"¿Qué artículo del Tratado Secreto definía el futuro reparto territorial?",opts:["El artículo 16", "El artículo 1", "El artículo 18", "El artículo 7"],correct:0},
+ {q:"¿Qué buque brasileño capturó Paraguay en noviembre de 1864?",opts:["Marqués de Olinda", "Tacuarí", "Ypora", "Riachuelo"],correct:2},
+ {q:"¿Qué batallas integran el llamado 'Diciembre Negro' de 1868?",opts:["Ytororó, Ávay y Lomas Valentinas", "Riachuelo, Tuyutí y Curupayty", "Cerro Corá y Acosta Ñu", "Mato Grosso y Corrientes"],correct:0},
+ {q:"¿Qué autor caracteriza la guerra como una agresión del capitalismo internacional?",opts:["Oscar Creydt", "Julio César Chaves", "Efraín Cardozo", "Juan Bautista Alberdi"],correct:0},
+ {q:"¿Quién dirigió la campaña de Pikysyry y el avance sobre Asunción?",opts:["El Marqués de Caxias", "Bartolomé Mitre", "El Conde d'Eu", "Venancio Flores"],correct:0},
+ {q:"¿Cuál fue la principal consecuencia demográfica de la guerra?",opts:["Un diezmo drástico de la población, especialmente masculina", "Un crecimiento poblacional acelerado", "Una migración masiva hacia Brasil", "Ningún cambio significativo"],correct:0},
+ {q:"¿Quién asumió el mando aliado tras la caída de Asunción?",opts:["El Conde d'Eu", "El Marqués de Caxias", "Bartolomé Mitre", "Venancio Flores"],correct:0},
+ {q:"¿Qué proceso político estructuró la vida paraguaya tras 1887?",opts:["El bipartidismo colorado-liberal", "El sistema de partido único", "La monarquía constitucional", "El régimen militar directo"],correct:0},
+ {q:"¿Qué autor describe la guerra como un genocidio planificado?",opts:["Julio José Chiavenato", "Efraín Cardozo", "Julio César Chaves", "Pierangelo Catalano"],correct:0},
+ {q:"¿Qué interpretación historiográfica atribuye la guerra a un error de cálculo de López?",opts:["Efraín Cardozo", "Julio César Chaves", "Oscar Creydt", "Julio José Chiavenato"],correct:0},
+ {q:"¿Qué complejo fortificado resistió el asedio aliado entre 1866 y 1868?",opts:["Humaitá", "Pikysyry", "Itapúa", "Villeta"],correct:0},
+ {q:"¿Por qué invadió López la provincia argentina de Corrientes?",opts:["Argentina se negó al paso de tropas paraguayas", "Corrientes había atacado primero al Paraguay", "Fue una orden del gobierno uruguayo", "Buscaba anexar la provincia"],correct:0},
+ {q:"¿Quién pidió auxilio a Solano López durante la crisis uruguaya?",opts:["El gobierno Blanco de Montevideo", "El gobierno de Venancio Flores", "El Imperio del Brasil", "El gobierno argentino"],correct:0}
+];
+const examContainer = document.getElementById('examContainer');
+examData.forEach((item,i)=>{
+  const div = document.createElement('div');
+  div.className='quiz-q';
+  div.innerHTML = `<p class="question">${i+1}. ${item.q}</p>` +
+    item.opts.map((o,j)=>`<label style="display:block;margin-bottom:5px;cursor:pointer;"><input type="radio" name="exam${i}" value="${j}"> ${o}</label>`).join('');
+  examContainer.appendChild(div);
+});
+function corregirExamen(){
+  let score=0;
+  const letras=['A','B','C','D'];
+  let gabaritoHtml='';
+  examData.forEach((item,i)=>{
+    const sel = document.querySelector(`input[name="exam${i}"]:checked`);
+    const labels = document.querySelectorAll(`input[name="exam${i}"]`);
+    labels.forEach(l=>{
+      const lab = l.parentElement;
+      lab.style.background='';
+      if(+l.value === item.correct) lab.style.background = '#d7f5dc';
+    });
+    if(sel && +sel.value === item.correct) score++;
+    else if(sel){ sel.parentElement.style.background = '#fbdada'; }
+    gabaritoHtml += `<li><strong>${i+1}.</strong> ${letras[item.correct]}) ${item.opts[item.correct]}</li>`;
+  });
+  const pct = Math.round((score/examData.length)*100);
+  document.getElementById('examResult').textContent = `Resultado: ${score} / ${examData.length} correctas (${pct}%)`;
+  document.getElementById('gabaritoList').innerHTML = gabaritoHtml;
+  document.getElementById('gabaritoBox').classList.add('show');
+  document.getElementById('gabaritoBox').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>
